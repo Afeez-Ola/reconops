@@ -30,3 +30,7 @@ python dashboard.py
 Open Operations_Dashboard.html. Filter on SLA, pending approval, stale tickets and priority; click an exception for evidence.
 
 No mailbox, LinkedIn post, custodian ticket or live financial record is created by this demo.
+
+## Public hosted workspace
+
+[View the read-only dashboard](https://reconops-demo.afeezbolajiola.workers.dev/). It is a synthetic snapshot hosted on Cloudflare Workers. The exception queue has a ServiceNow-inspired dedicated ticket record showing structured fields, the evidence comparison, verified/proposed quantities and activity timeline. Select a ticket identifier; use the back button to return. No live identity, mailboxes, or write operations are exposed.

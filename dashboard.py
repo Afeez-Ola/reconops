@@ -42,7 +42,9 @@ def build_metrics(store,now,inactivity_fraction=0.25,account=None):
             "sla_at_risk":0<remaining<=threshold,"last_analyst_activity":last.isoformat(),
             "inactive_minutes":round(age,1),"inactivity_limit_minutes":round(threshold,1),
             "stale":age>=threshold,"awaiting_approval":r["status"] in ("PENDING_APPROVAL","PENDING_CLOSURE"),
-            "events":events,"issue_detail":p["issue"]})
+            "events":events,"issue_detail":p["issue"],"created_at":p["created_at"],
+            "last_observed_at":p.get("last_observed_at",p["created_at"]),
+            "verification":p.get("verification"),"proposal":p.get("proposal")})
     rows.sort(key=lambda r:r["sla_minutes_left"])
     total=sum((Decimal(r["exposure_eur"]) for r in rows if r["exposure_eur"] is not None),Decimal(0))
     return {"as_of":now.isoformat(),"inactivity_fraction":inactivity_fraction,

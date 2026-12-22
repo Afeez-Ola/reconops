@@ -4,6 +4,16 @@
 
 Built through a guided business-design exercise: the project owner made the financial-control and system-design decisions, with AI-assisted implementation and testing. This is a local educational demo, not a live financial institution or production identity platform.
 
+## Live demo
+
+[Open the hosted ReconOps dashboard](https://reconops-demo.afeezbolajiola.workers.dev/) on Cloudflare Workers. The public demo is a fixed, read-only snapshot of **fictional** trades and tickets. It is not connected to any financial institution, identity provider, or real employee data. The authenticated onboarding and workflow portal runs locally.
+
+![ReconOps hosted dashboard homepage](docs/screenshots/homepage.jpg)
+
+Select an exception to open its dedicated ServiceNow-inspired record view: record information, SLA and assignment, fund/custodian/broker evidence, proposed resolution and timestamped activity. [Open a sample ticket](https://reconops-demo.afeezbolajiola.workers.dev/#ticket/REC-555BA4EB9D6FC192).
+
+![ReconOps hosted ticket record](docs/screenshots/ticket-record.jpg)
+
 ## Quick start (v0.6)
 Python 3.10+; no external dependencies.
 

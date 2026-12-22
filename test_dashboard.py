@@ -33,7 +33,9 @@ class DashboardTests(unittest.TestCase):
         self.assertTrue(row["stale"])
     def test_html_embedding(self):
         html=render_html(build_metrics(self.store,self.now))
-        self.assertIn("Manager's overview",html)
+        self.assertIn("Operations dashboard",html)
+        self.assertIn("Reconciliation evidence",html)
+        self.assertIn("Verification and proposed resolution",html)
         self.assertNotIn("__DATA_JSON__",html)
         self.assertIn('"approvals": 1',html)
 if __name__=="__main__":
