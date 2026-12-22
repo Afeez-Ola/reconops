@@ -48,3 +48,5 @@ test("paper transport error does not expose keys",async()=>{
  assert.equal(r.status,502);assert.ok(!(await r.text()).includes(env.ALPACA_PAPER_SECRET_KEY));
 });
 test("paper projection caps rows",()=>assert.equal(projectPaper("orders",Array.from({length:64},()=>({id:"a"}))).length,50));
+
+test("empty POST stream is accepted",async()=>{const r=await handle(req("/api/paper",{body:""}),{RECONOPS_OPERATOR_TOKEN:token});assert.equal(r.status,503)});

@@ -75,7 +75,12 @@ export async function handle(request,env,fetcher=fetch){
  if(request.method!=="POST")return response({error:"POST only"},405);
  if(!await authorized(request,env))return response({error:"Private operator authorization required"},401);
  // Reject any input body and do not accept arbitrary API routes, symbols, or prompts.
- if(request.body!==null)return response({error:"No request body accepted"},400);
+ if(request.body!==null){
+ const reader=request.body.getReader();
+ try{for(;;){const {done,value}=await reader.read();if(done)break;if(value?.byteLength){await reader.cancel();return response({error:"No request body accepted"},400)}}}
+ catch{return response({error:"Invalid request body"},400)}
+ finally{reader.releaseLock()}
+ }
  try{return url.pathname==="/api/investigate"?await investigate(env):await paper(env,fetcher)}
  catch{return response({error:url.pathname==="/api/investigate"?"AI inference unavailable":"Paper API unavailable; check paper credentials and permissions"},502)}
 }

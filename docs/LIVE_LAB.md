@@ -4,7 +4,7 @@
 
 The real Cloudflare Workers AI API was called successfully with synthetic evidence. The requested Llama model alias returned model `@cf/meta/llama-3.1-8b-fast-v2` and JSON containing alternative hypotheses and source IDs. Schema validation is mandatory; the earlier unconstrained JSON response did not match the expected structure and would be rejected. The independent deterministic checker flags 180 vs 190 confirmation conflict and does not authorize corrections.
 
-The separate `reconops-live` Worker is deployed with an AI binding and a private operator token. Its workers.dev route needs to be enabled by the account owner because the connected API lacks the required scope. The existing public synthetic dashboard is unchanged. The paper broker adapter is implemented and tested with mocked transport; no paper account credentials have been provided, so real broker records have not yet been retrieved. No live trading or production financial system is connected.
+The separate `reconops-live` Worker is deployed with an AI binding and a private operator token. The owner enabled its workers.dev route; the browser verified the lab shell and unauthorized request rejection. A deployed-browser check identified an empty POST stream issue, fixed in source and covered by a ninth contract test. Deployment of the fix requires Workers Scripts Write access and must preserve secret bindings. The existing public synthetic dashboard is unchanged. The paper broker adapter is implemented and tested with mocked transport; the owner reports setting up the paper credentials, but real broker records have not yet been retrieved. No live trading or production financial system is connected.
 
 ## Configuration (Cloudflare)
 
@@ -29,6 +29,6 @@ The live model is advisory, never called with real brokerage data. A model outpu
 
 ## Tests
 
-`node --test live/worker.test.mjs`: eight contract tests using mock binding and mock paper transport; verify authorization, fixed GET paths, no writes, schema validation and evidence veto, no secret exposure, and capped output. `python -m unittest -q`: 73 existing core tests.
+`node --test live/worker.test.mjs`: nine contract tests using mock binding and mock paper transport; verify authorization, fixed GET paths, no writes, schema validation and evidence veto, no secret exposure, and capped output. `python -m unittest -q`: 73 existing core tests.
 
 References: [Cloudflare Workers AI JSON mode](https://developers.cloudflare.com/workers-ai/features/json-mode/), [Alpaca paper trading](https://docs.alpaca.markets/us/docs/paper-trading), [orders](https://docs.alpaca.markets/us/reference/getallorders-1), [account activities](https://docs.alpaca.markets/us/reference/getaccountactivities-2), [positions](https://docs.alpaca.markets/us/reference/getallopenpositions).
