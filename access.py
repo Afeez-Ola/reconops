@@ -103,6 +103,33 @@ class AccessService:
             raise PermissionError("Identity is established by the login session.")
         return self._store.analyst_action(tid,action,user.username,at,**details)
 
+    def attach_proof(self,token,tid,filename,content,at):
+        user=self._identify(token)
+        row=self._ticket(user,tid)
+        owner=json.loads(row["payload"])["owner"]
+        allowed=user.role=="CUSTODIAN_ANALYST" or (user.role=="FUND_ANALYST" and owner in (user.username,"Operations queue"))
+        if not allowed:raise PermissionError("Role or assignment cannot attach proof.")
+        return self._store.attach_proof(tid,user.username,filename,content,at)
+
+    def list_proofs(self,token,tid):
+        user=self._identify(token);self._ticket(user,tid)
+        return self._store.list_proofs(tid)
+    def read_proof(self,token,pid):
+        user=self._identify(token);proof=self._store.read_proof(pid)
+        if not proof:raise PermissionError("Proof not available.")
+        self._ticket(user,proof["ticket_id"])
+        return proof
+
+    def daily_report(self,token,now):
+        from knowledge import daily_report
+        user=self._identify(token)
+        if user.role!="SUPERVISOR":raise PermissionError("Supervisor report access required.")
+        return daily_report(self._store,now,account=user.account)
+    def knowledge_book(self,token,query=""):
+        from knowledge import knowledge_book
+        user=self._identify(token)
+        return knowledge_book(self._store,account=user.account,query=query)
+
     def confirm_closure(self,token,tid,reference,run_id,at):
         user=self._identify(token)
         self._ticket(user,tid)

@@ -34,3 +34,6 @@ No mailbox, LinkedIn post, custodian ticket or live financial record is created 
 ## Public hosted workspace
 
 [View the read-only dashboard](https://reconops-demo.afeezbolajiola.workers.dev/). It is a synthetic snapshot hosted on Cloudflare Workers. The exception queue has a ServiceNow-inspired dedicated ticket record showing structured fields, the evidence comparison, verified/proposed quantities and activity timeline. Select a ticket identifier; use the back button to return. No live identity, mailboxes, or write operations are exposed.
+
+### Additional workflow capabilities
+Click a ticket to view its record and timeline, including waiting and not-started steps. In the public demo, proof images are local previews only; in the authenticated portal, an authorized analyst can attach bounded PNG/JPEG/WebP images that persist locally with an audit event. Use only fictional proof. A supervisor sees **Generate daily report** and downloads a scoped current-day CSV. All authorized account users can search the Knowledge book for reusable playbooks and case history. Unresolved cases are explicitly investigation only.

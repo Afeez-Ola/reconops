@@ -19,6 +19,14 @@ CREATE TABLE IF NOT EXISTS observations(
   run_id TEXT NOT NULL, issue_key TEXT NOT NULL, digest TEXT NOT NULL,
   ticket_id TEXT NOT NULL REFERENCES tickets(ticket_id),
   PRIMARY KEY(run_id,issue_key));
+CREATE TABLE IF NOT EXISTS proofs(
+  proof_id TEXT PRIMARY KEY,ticket_id TEXT NOT NULL REFERENCES tickets(ticket_id),
+  actor TEXT NOT NULL,uploaded_at TEXT NOT NULL,filename TEXT NOT NULL,mime TEXT NOT NULL,
+  size INTEGER NOT NULL,sha256 TEXT NOT NULL,content BLOB NOT NULL);
+CREATE TRIGGER IF NOT EXISTS proof_no_update
+ BEFORE UPDATE ON proofs BEGIN SELECT RAISE(ABORT,'proofs are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS proof_no_delete
+ BEFORE DELETE ON proofs BEGIN SELECT RAISE(ABORT,'proofs are append-only'); END;
 CREATE TABLE IF NOT EXISTS events(
   event_id INTEGER PRIMARY KEY, ticket_id TEXT NOT NULL REFERENCES tickets(ticket_id),
   at TEXT NOT NULL, kind TEXT NOT NULL, actor TEXT NOT NULL, detail TEXT NOT NULL);
@@ -122,6 +130,41 @@ class TicketStore:
                        (updated["status"],json.dumps(updated),tid))
             self.event(db,tid,at,action,actor,details)
             return updated
+
+    def attach_proof(self,tid,actor,filename,content,at):
+        """Append local evidence; no filename-based filesystem writes."""
+        import re,secrets
+        if not isinstance(content,bytes) or not 1<=len(content)<=2*1024*1024:
+            raise ValueError("Choose an image up to 2 MB.")
+        if content.startswith(b"\x89PNG\r\n\x1a\n"):
+            mime="image/png"
+        elif content.startswith(b"\xff\xd8\xff"):
+            mime="image/jpeg"
+        elif content[:4]==b"RIFF" and content[8:12]==b"WEBP":
+            mime="image/webp"
+        else:
+            raise ValueError("Only PNG, JPEG or WebP evidence is allowed.")
+        filename=re.sub(r"[^a-zA-Z0-9._ -]","_",str(filename).replace("\\","/").split("/")[-1])[:100] or "evidence"
+        at=timestamp(at).isoformat();pid=secrets.token_urlsafe(18)
+        sha=hashlib.sha256(content).hexdigest()
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row=db.execute("SELECT status FROM tickets WHERE ticket_id=?",(tid,)).fetchone()
+            if not row or row["status"]=="CLOSED":raise ValueError("An active ticket is required.")
+            latest=db.execute("SELECT MAX(at) FROM events WHERE ticket_id=?",(tid,)).fetchone()[0]
+            if at<latest:raise ValueError("Proof predates the latest recorded event.")
+            count=db.execute("SELECT COUNT(*) FROM proofs WHERE ticket_id=?",(tid,)).fetchone()[0]
+            if count>=5:raise ValueError("Maximum five proofs per demo ticket.")
+            db.execute("INSERT INTO proofs VALUES (?,?,?,?,?,?,?,?,?)",(pid,tid,actor,at,filename,mime,len(content),sha,content))
+            self.event(db,tid,at,"PROOF_ATTACHED",actor,{"proof_id":pid,"filename":filename,"mime":mime,"size":len(content),"sha256":sha})
+        return pid
+    def list_proofs(self,tid):
+        with self.connect() as db:
+            return [dict(r) for r in db.execute("SELECT proof_id,ticket_id,actor,uploaded_at,filename,mime,size,sha256 FROM proofs WHERE ticket_id=? ORDER BY uploaded_at",(tid,))]
+    def read_proof(self,pid):
+        with self.connect() as db:
+            r=db.execute("SELECT * FROM proofs WHERE proof_id=?",(pid,)).fetchone()
+            return dict(r) if r else None
 
     def observe_match(self,tid,record,run_id,observed_at):
         """Explicit, fresh matched record; never close merely because a row vanished."""

@@ -9,8 +9,38 @@ from reconcile import read_trades,reconcile
 from ticketing import make_ticket,FX,timestamp
 from ticket_store import TicketStore
 
-ANALYST_EVENTS={"REQUEST_VERIFICATION","RECORD_VERIFICATION","PROPOSE_CORRECTION",
+ANALYST_EVENTS={"REQUEST_VERIFICATION","RECORD_VERIFICATION","PROPOSE_CORRECTION","PROOF_ATTACHED",
                 "APPROVE","CONFIRMED_FUND","CONFIRMED_CUSTODIAN"}
+
+def workflow_steps(status, events):
+    """Planned process state plus actual timestamps; do not mark unrecorded actions done."""
+    events_by_kind={e["kind"]:e for e in events}
+    steps=[
+      ("Exception detected","CREATED","Reconciliation engine"),
+      ("Verification request prepared","REQUEST_VERIFICATION","Assigned analyst"),
+      ("Broker and custodian verified","RECORD_VERIFICATION","Assigned analyst"),
+      ("Resolution proposed","PROPOSE_CORRECTION","Assigned analyst"),
+      ("Supervisor approval","APPROVE","Independent supervisor"),
+      ("Corrected records reconcile","MATCH_OBSERVED","Operations / reconciliation"),
+      ("Fund confirmation","CONFIRMED_FUND","Fund analyst"),
+      ("Custodian confirmation","CONFIRMED_CUSTODIAN","Custodian analyst"),
+      ("Ticket closed","CLOSED","Reconciliation engine")]
+    waiting={"OPEN":1,"AWAITING_VERIFICATION":2,"VERIFIED":3,
+             "PENDING_APPROVAL":4,"APPROVED_FOR_CORRECTION":5,
+             "PENDING_CLOSURE":6}.get(status)
+    if status=="PENDING_CLOSURE" and "CONFIRMED_FUND" in events_by_kind: waiting=7
+    if status=="PENDING_CLOSURE" and "CONFIRMED_CUSTODIAN" in events_by_kind: waiting=6
+    result=[]
+    for i,(name,kind,owner) in enumerate(steps):
+        observed=events_by_kind.get(kind)
+        valid=observed and (status=="CLOSED" or (waiting is not None and i<waiting))
+        state="COMPLETE" if valid else "WAITING" if i==waiting else "NOT_STARTED"
+        # Either closure party may confirm first.
+        if status=="PENDING_CLOSURE" and kind in ("CONFIRMED_FUND","CONFIRMED_CUSTODIAN") and observed:
+            state="COMPLETE";valid=True
+        result.append({"label":name,"state":state,"owner":observed["actor"] if valid else owner,
+                        "at":observed["at"] if valid else None})
+    return result
 
 def build_metrics(store,now,inactivity_fraction=0.25,account=None):
     now=timestamp(now)
@@ -44,7 +74,8 @@ def build_metrics(store,now,inactivity_fraction=0.25,account=None):
             "stale":age>=threshold,"awaiting_approval":r["status"] in ("PENDING_APPROVAL","PENDING_CLOSURE"),
             "events":events,"issue_detail":p["issue"],"created_at":p["created_at"],
             "last_observed_at":p.get("last_observed_at",p["created_at"]),
-            "verification":p.get("verification"),"proposal":p.get("proposal")})
+            "verification":p.get("verification"),"proposal":p.get("proposal"),
+            "workflow":workflow_steps(r["status"],events)})
     rows.sort(key=lambda r:r["sla_minutes_left"])
     total=sum((Decimal(r["exposure_eur"]) for r in rows if r["exposure_eur"] is not None),Decimal(0))
     return {"as_of":now.isoformat(),"inactivity_fraction":inactivity_fraction,
@@ -91,5 +122,17 @@ if __name__=="__main__":
     with tempfile.TemporaryDirectory() as d:
         store,now=demo_store(Path(d)/"dashboard.db")
         metrics=build_metrics(store,now)
+        from knowledge import daily_report,knowledge_book
+        metrics["report"]={k:v for k,v in daily_report(store,now).items() if k!="rows"}
+        metrics["knowledge"]=knowledge_book(store)
+        # Separate, explicitly fictional closed case for training.
+        from ticket_store import demo as closed_case_demo
+        path=Path(d)/"previous-case.db";closed_case_demo(path)
+        closed_case_articles=[a for a in knowledge_book(TicketStore(path)) if a["status"]=="VERIFIED_CLOSED_CASE"]
+        for a in closed_case_articles:
+            a["title"]="Worked example: resolved quantity mismatch (separate fixture)"
+            a.pop("ticket_id",None)
+            a["summary"]="Independent synthetic closure scenario, not the current dashboard ticket; both parties confirmed the matched rerun."
+        metrics["knowledge"]+=closed_case_articles
     args.out.write_text(render_html(metrics),encoding="utf-8")
     print(json.dumps({k:v for k,v in metrics.items() if k!="rows"},indent=2))
