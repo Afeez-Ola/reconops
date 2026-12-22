@@ -97,3 +97,15 @@ The knowledge book combines reusable rule-based investigation playbooks with cas
 
 ## 11. Agent-assisted communication
 The owner chose to predefine and approve external query templates, use five-minute reminders and escalate to the relevant supervisor with the original analyst copied after 15 minutes without approval. The owner also chose to retain counterparty confirmation and proof, but not let the agent advance the financial ticket. Diagnosis should present alternative explanations with evidence to avoid blind spots. The implementation uses deterministic task-agent roles, exact-message hash approvals, synthetic outbox/replies, correlated proof and an independent reviewer boundary. See [agent workflow design](AGENT_WORKFLOW.md).
+
+## Evidence-led intelligence (v0.8)
+In the next design exercise, the owner considered how AI could add value beyond standard ticket automation:
+- Fifty related quantity breaks within ten minutes: propose one parent problem, keep every individual child and deadline, and investigate a possible shared cause.
+- A release preceding the breaks: test the relationship before suggesting rollback.
+- Two 30-minute deadlines with 45-minute and five-minute typical durations: launch the long external confirmation request first, then resolve the ready task while waiting.
+- Contradictory email and settlement report: highlight both pieces of evidence and request clarification through the approved communication route.
+- Similar historical incident: compare relevant circumstances and only recommend its procedure; never automatically reuse a correction.
+- Independent validator: challenge the investigation recommendation against primary evidence before human review.
+- Recurrence: categorize problems in the knowledge book, recommend prevention and track outcomes. Normalize break rates by transaction volume as well as share of all breaks.
+
+The six-capability implementation and limitations are documented in [Operations intelligence workflow](INTELLIGENCE_WORKFLOW.md).

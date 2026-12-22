@@ -43,7 +43,7 @@ input{width:230px}.secondary,.back{min-height:44px;border:1px solid #79969a;bord
 <button class="nav-btn active" data-view="all">All active tickets <span class="nav-count" id="nav-all"></span></button>
 <button class="nav-btn" data-view="sla">SLA risk &amp; breaches <span class="nav-count" id="nav-sla"></span></button>
 <button class="nav-btn" data-view="approval">Awaiting approval <span class="nav-count" id="nav-approval"></span></button>
-<button class="nav-btn" data-view="stale">Stale tickets <span class="nav-count" id="nav-stale"></span></button><button class="nav-btn" id="nav-reports">Daily report <span class="nav-count">Demo</span></button><button class="nav-btn" id="nav-knowledge">Knowledge book</button><button class="nav-btn" id="nav-agents">Agent routing <span class="nav-count">Demo</span></button></aside>
+<button class="nav-btn" data-view="stale">Stale tickets <span class="nav-count" id="nav-stale"></span></button><button class="nav-btn" id="nav-reports">Daily report <span class="nav-count">Demo</span></button><button class="nav-btn" id="nav-knowledge">Knowledge book</button><button class="nav-btn" id="nav-agents">Agent routing <span class="nav-count">Demo</span></button><button class="nav-btn" id="nav-intelligence">Operations intelligence <span class="nav-count">Demo</span></button></aside>
 <main><div id="queue-page">
 <div class="heading"><div><h1>Operations dashboard</h1><p class="muted" id="asof"></p></div><span class="chip">Synthetic data</span></div>
 <div class="metrics" aria-label="Manager overview">
@@ -71,7 +71,19 @@ input{width:230px}.secondary,.back{min-height:44px;border:1px solid #79969a;bord
 <div id="agents-page" hidden><div class="heading"><div><h1>Agent-assisted investigation</h1><p class="muted">Simulated settlement-critical case · no live email, no autonomous ledger writes</p></div><span class="chip">Policy-gated sandbox</span></div>
 <section class="panel"><div class="panel-head"><h2>Walk through the approval routing</h2></div><div class="panel-body"><label for="agent-clock">Simulated minutes since detection: <strong id="agent-time"></strong></label><input id="agent-clock" type="range" min="0" max="30" step="1" value="0" style="width:100%;height:44px"><div class="fields"><div><dt>Settlement deadline</dt><dd id="agent-left"></dd></div><div><dt>Current communication state</dt><dd id="agent-state"></dd></div></div><div class="flagrow"><button id="agent-start" class="secondary">Start at detection</button><button id="agent-next" class="secondary">Advance 5 minutes</button><button id="agent-end" class="secondary">Show final outcome</button></div><p class="note">This slider replays a recorded fictional case. No action sends a real message or changes a ticket. In the case, the assigned analyst does not respond, so the supervisor is alerted and copies the analyst; the supervisor approves both exact draft messages at minute 17. Reminders then stop.</p></div></section>
 <div class="record-grid"><div><section class="panel"><div class="panel-head"><h2>Investigation agent · alternatives</h2></div><div class="panel-body" id="agent-diagnoses"></div></section><section class="panel"><div class="panel-head"><h2>Communication agent · approved-template requests</h2></div><div class="panel-body" id="agent-comms"></div></section></div><div><section class="panel"><div class="panel-head"><h2>Routing and reminders</h2></div><div class="panel-body"><ol class="activity" id="agent-alerts"></ol></div></section></div></div>
-<section class="panel"><div class="panel-head"><h2>Resolution agent · evidence for analyst review</h2></div><div class="panel-body" id="agent-evidence"></div></section></div></main></div>
+<section class="panel"><div class="panel-head"><h2>Resolution agent · evidence for analyst review</h2></div><div class="panel-body" id="agent-evidence"></div></section></div><div id="intelligence-page" hidden><div class="heading"><div><h1>Operations intelligence</h1><p class="muted">Evidence-led investigation and prevention · separate synthetic incident cohort</p></div><span class="chip">Advisory sandbox</span></div>
+<p class="note">These six capabilities are demonstrated using deterministic task agents and sample statistics, not a connected LLM. No approval, email, incident creation in a live system or financial correction occurs.</p>
+<div id="intel-summary" class="metrics"></div>
+<div class="record-grid"><div>
+<section class="panel"><div class="panel-head"><h2>1. Parent incident and root-cause analysis</h2></div><div class="panel-body" id="intel-parent"></div></section>
+<section class="panel"><div class="panel-head"><h2>2. Predictive SLA and workload ordering</h2></div><div class="panel-body" id="intel-triage"></div></section>
+<section class="panel"><div class="panel-head"><h2>3. Correspondence intelligence</h2></div><div class="panel-body" id="intel-mail"></div></section>
+</div><div>
+<section class="panel"><div class="panel-head"><h2>4. Historical case retrieval</h2></div><div class="panel-body" id="intel-knowledge"></div></section>
+<section class="panel"><div class="panel-head"><h2>5. Independent validation</h2></div><div class="panel-body" id="intel-validation"></div></section>
+<section class="panel"><div class="panel-head"><h2>6. Problem management and prevention</h2></div><div class="panel-body" id="intel-prevention"></div></section>
+</div></div></div>
+</main></div>
 <script type="application/json" id="data">__DATA_JSON__</script>
 <script>
 "use strict";
@@ -132,7 +144,7 @@ function renderWorkflow(r){
  body.append(el("div",step.owner+(step.at?" · "+fmtDate(step.at):""),"muted"));list.append(li)}
  $("workflow-summary").textContent=done+" of "+(r.workflow||[]).length+" stages completed";
 }
-function showPanel(id){for(const key of ["queue-page","record-page","report-page","knowledge-page","agents-page"])$(key).hidden=key!==id;window.scrollTo(0,0)}
+function showPanel(id){for(const key of ["queue-page","record-page","report-page","knowledge-page","agents-page","intelligence-page"])$(key).hidden=key!==id;window.scrollTo(0,0)}
 function renderReport(){
  showPanel("report-page");
  const rep=d.report||{};$("report-asof").textContent=fmtDate(rep.period_start)+" to "+fmtDate(rep.as_of);
@@ -159,6 +171,40 @@ function renderKnowledge(){
  }
  if(!items.length)list.append(el("p","No matching knowledge articles.","muted"));
 }
+
+function renderIntelligence(){
+ showPanel("intelligence-page");
+ for(const b of document.querySelectorAll(".nav-btn")){b.classList.toggle("active",b.id==="nav-intelligence");b.setAttribute("aria-current",b.id==="nav-intelligence"?"page":"false")}
+ const x=d.intelligence;if(!x){$("intel-parent").textContent="No intelligence fixture available.";return}
+ const p=x.parents[0],root=$("intel-parent");root.replaceChildren();
+ const summary=$("intel-summary");summary.replaceChildren();
+ for(const [k,v,n] of [["Suspected incident",p.parent_id,"Unconfirmed root cause"],["Linked child tickets",p.children.length,"Each keeps original SLA"],["Indicative exposure",money(p.indicative_exposure_eur),"Deduplicated execution notional"],["Validation",label(x.validation.state),"Human approval required"]]){
+ const item=el("div",undefined,"metric");item.append(el("div",k,"metric-label"),el("div",String(v),"metric-num exposure"),el("div",n,"muted"));summary.append(item)}
+ root.append(badge(label(p.status),"medium"),el("p",p.account+" · "+p.custodian+" · "+label(p.category)),el("p","First detection "+fmtDate(p.first)+"; earliest child deadline "+fmtDate(p.earliest_deadline)));
+ const details=el("details"),sum=el("summary","View all "+p.children.length+" child tickets and original deadlines"),list=el("ul");details.append(sum,list);
+ for(const id of p.children)list.append(el("li",id+" — "+fmtDate(p.child_deadlines[id])));root.append(details);
+ for(const h of x.investigation.alternatives){const sec=el("div",undefined,"details");sec.append(el("h3",h.cause),el("p","Evidence: "+h.for),el("p","Counter-evidence: "+h.against),el("p","Next check: "+h.next_check));root.append(sec)}
+ root.append(el("p",x.investigation.recommendation,"note"));
+ const tri=$("intel-triage");tri.replaceChildren();
+ for(const [i,t] of x.triage.entries()){const sec=el("div",undefined,"details");sec.append(el("h3",(i+1)+". "+t.ticket_id),badge(t.external?"External dependency":"Ready for analyst",t.external?"medium":"low"),el("p","Remaining: "+t.remaining_minutes+" min · median: "+t.median_minutes+" min"),el("p","Historical durations exceeding remaining time: "+(t.historical_breach_fraction*100).toFixed(0)+"% (n="+t.sample_count+")."),el("p",t.action));tri.append(sec)}
+ tri.append(el("p","Initiate the approved external request first; resolve the five-minute ready task while waiting. Historical frequency is illustrative, not a calibrated forecast.","note"));
+ const mail=$("intel-mail");mail.replaceChildren(badge(label(x.correspondence.status),"high"));
+ const table=el("table",undefined,"evidence-table"),thead=el("thead"),tr=el("tr");for(const v of ["Evidence source","Quantity"]){tr.append(el("th",v))}thead.append(tr);table.append(thead);const body=el("tbody");
+ for(const e of x.correspondence.evidence){const tr=el("tr");cell(tr,e.source_id+" · "+label(e.kind));cell(tr,e.quantity??"Unverified");body.append(tr)}table.append(body);mail.append(table);
+ for(const doc of x.documents){const a=el("details");a.append(el("summary","Original fixture: "+doc.id),el("pre",doc.text));mail.append(a)}
+ mail.append(el("h3","Clarification request draft"),el("p",x.correspondence.draft),el("p",x.correspondence.approval,"note"));const routeBtn=el("button","View approval routing","secondary");routeBtn.onclick=()=>{location.hash="agents"};mail.append(routeBtn);
+ const kb=$("intel-knowledge");kb.replaceChildren();
+ for(const c of x.knowledge){kb.append(el("h3",c.case_id+" · Verified prior case"),el("p","Similar: "+c.similarities.map(label).join(", ")),el("p","Different or unknown: "+c.differences_or_unknown.map(label).join(", ")),el("p",c.suggested_procedure),badge("Recommended for review only","medium"))}
+ const kbBtn=el("button","Open knowledge book","secondary");kbBtn.onclick=()=>{location.hash="knowledge"};kb.append(kbBtn);
+ const val=$("intel-validation");val.replaceChildren(badge(label(x.validation.state),"high"),el("p","Investigation proposed "+x.validation.proposed_quantity+" shares."));
+ const reasons=el("ul");for(const reason of x.validation.reasons)reasons.append(el("li",reason));val.append(reasons);
+ for(const e of x.validation.independent_evidence)val.append(el("p",e.id+" independently checked: "+(e.quantity??"Unverified")+" shares"));
+ val.append(el("p",x.validation.human_gate,"note"));
+ const prev=$("intel-prevention");prev.replaceChildren();
+ for(const r of x.prevention){const sec=el("div",undefined,"details");sec.append(el("h3",r.custodian),el("p",r.breaks+" breaks / "+r.transactions+" trades; "+(r.share_of_breaks*100).toFixed(0)+"% of all breaks"),el("p","Break rate: "+(100*r.break_rate).toFixed(2)+"%"+(r.previous_rate!==null?" · previous "+(100*r.previous_rate).toFixed(2)+"%":" · baseline unavailable")),el("p",r.recommendation));prev.append(sec)}
+ prev.append(el("p","High share of total breaks alone does not establish poor performance. Monitor comparable transaction-normalized rates after approved controls.","note"));
+}
+
 function renderAgentPage(){
  showPanel("agents-page");const a=d.agents;
  if(!a){$("agent-state").textContent="No simulation fixture available.";return}
@@ -204,7 +250,7 @@ function renderRecord(r){
 }
 function showQueue(){showPanel("queue-page");renderQueue();}
 function navigateTicket(ticket){window.location.hash="ticket/"+encodeURIComponent(ticket);}
-function route(){const hash=window.location.hash.slice(1);if(hash==="agents"){renderAgentPage();return}if(hash==="reports"){renderReport();return}if(hash==="knowledge"){renderKnowledge();return}if(hash.startsWith("ticket/")){const id=decodeURIComponent(hash.slice(7));const r=d.rows.find(x=>x.ticket_id===id);if(r){renderRecord(r);return}}showQueue()}
+function route(){const hash=window.location.hash.slice(1);if(hash==="intelligence"){renderIntelligence();return}if(hash==="agents"){renderAgentPage();return}if(hash==="reports"){renderReport();return}if(hash==="knowledge"){renderKnowledge();return}if(hash.startsWith("ticket/")){const id=decodeURIComponent(hash.slice(7));const r=d.rows.find(x=>x.ticket_id===id);if(r){renderRecord(r);return}}showQueue()}
 function renderQueue(){const q=$("search").value.trim().toLowerCase(),v=$("view").value,p=$("priority").value;
  for(const btn of document.querySelectorAll(".nav-btn")){btn.classList.toggle("active",btn.dataset.view===v);btn.setAttribute("aria-current",btn.dataset.view===v?"page":"false")}
  const rows=d.rows.filter(r=>(p==="all"||p===r.priority)&&(!q||[r.ticket_id,r.account,r.fund_id||"",r.custodian_id||"",r.issue].join(" ").toLowerCase().includes(q))&&(v==="all"||v==="sla"&&(r.sla_breached||r.sla_at_risk)||v==="approval"&&r.awaiting_approval||v==="stale"&&r.stale));
@@ -213,8 +259,9 @@ function renderQueue(){const q=$("search").value.trim().toLowerCase(),v=$("view"
 }
 for(const id of ["view","priority","search"])$(id).addEventListener("input",renderQueue);
 $("reset").addEventListener("click",()=>{$("view").value="all";$("priority").value="all";$("search").value="";renderQueue()});
-for(const btn of document.querySelectorAll(".nav-btn"))btn.addEventListener("click",()=>{$("view").value=btn.dataset.view;window.location.hash="";showQueue()});
+for(const btn of document.querySelectorAll(".nav-btn[data-view]"))btn.addEventListener("click",()=>{$("view").value=btn.dataset.view;window.location.hash="";showQueue()});
 $("back").addEventListener("click",()=>{window.location.hash="";showQueue()});
+$("nav-intelligence").addEventListener("click",()=>{window.location.hash="intelligence";renderIntelligence()});
 $("nav-agents").addEventListener("click",()=>{window.location.hash="agents";renderAgentPage()});
 $("agent-clock").addEventListener("input",renderAgentPage);$("agent-start").addEventListener("click",()=>{$("agent-clock").value=0;renderAgentPage()});$("agent-next").addEventListener("click",()=>{$("agent-clock").value=Math.min(30,Number($("agent-clock").value)+5);renderAgentPage()});$("agent-end").addEventListener("click",()=>{$("agent-clock").value=30;renderAgentPage()});
 $("nav-reports").addEventListener("click",()=>{window.location.hash="reports";renderReport()});

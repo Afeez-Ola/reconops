@@ -21,7 +21,9 @@ The ticket workflow displays completed, waiting, and not-started stages, separat
 - [Agent-assisted routing sandbox](https://reconops-demo.afeezbolajiola.workers.dev/#agents): replay alternative diagnoses, 5-minute reminders, supervisor escalation with analyst CC, approved mock messages and captured fictional email proof. The analyst must advance the ticket manually.
 
 
-## Quick start (v0.7)
+- [Operations intelligence](https://reconops-demo.afeezbolajiola.workers.dev/#intelligence): correlated parent incidents, alternative causes, dependency-aware workload triage, conflicting correspondence, verified-case retrieval, independent validation and preventive controls. Separate synthetic cohort; no autonomous financial action.
+
+## Quick start (v0.8)
 Python 3.10+; no external dependencies.
 
 ```bash
@@ -34,6 +36,7 @@ Open http://127.0.0.1:8000 and use the fictional HR roster in [demo walkthrough]
 - [Design decisions and tradeoffs](docs/DESIGN_DECISIONS.md)
 - [Architecture and security boundaries](docs/ARCHITECTURE.md)
 - [Agent-assisted workflow and approval rules](docs/AGENT_WORKFLOW.md)
+- [Operations intelligence workflow and control boundaries](docs/INTELLIGENCE_WORKFLOW.md)
 - [Demo walkthrough](docs/DEMO.md)
 - Offline dashboard: `python dashboard.py`, then open Operations_Dashboard.html
 - CLI engine: `python reconcile.py`
@@ -77,7 +80,10 @@ Run `python ticket_store.py` for a synthetic SQLite demonstration. It creates a 
 The local AccessService uses salted PBKDF2 password hashes and expiring in-memory opaque sessions. An offline provisioning routine supplies roles and account scope. The service derives actor identity from the session, checks scope and role before each protected read/action, and blocks an analyst from approving corrections. Fund analysts may create and investigate assigned/queued tickets; supervisors can approve; fund/custodian analysts confirm their respective sides; auditors can read. The SQLite event table rejects UPDATE and DELETE through triggers. Tests use fictional passwords and demonstrate blocked impersonation, cross-account reads, analyst approval and history edits/deletion. These are service-boundary learning exercises, not a deployed login portal. The static demo HTML is still a non-sensitive snapshot, not authenticated. Direct database and internal Python methods must be inaccessible to ordinary app users in a real deployment; SQLite triggers can be removed by a privileged database administrator. Production requires external identity (e.g. managed Entra ID), session security, rate limits, secure role provisioning, authenticated service/API boundaries, and separate immutable audit retention. Do not use real credentials or client data in this prototype.
 
 ## v0.6: Employee onboarding and local portal
-Preapproved synthetic HR roster (employee ID, exact names and known contact, role and account). Contact verification uses random, expiring, limited-attempt codes in a private local simulated mail outbox. The user chooses a password, receives a unique fictional corporate email/login alias, then signs in with their directory-assigned role and account. The frontend and backend are connected to the existing SQLite ticket workflow; supervisor approvals are recorded with authenticated identity. Role changes are not self-service. This is a local HTTP server bound to 127.0.0.1, not a production deployment or real mailbox creation. 63 automated tests, including real local HTTP activation, approval and proof attachment flows. Public dashboard, ticket timeline, proof preview, report CSV download and knowledge search verified through the deployed browser.
+Preapproved synthetic HR roster (employee ID, exact names and known contact, role and account). Contact verification uses random, expiring, limited-attempt codes in a private local simulated mail outbox. The user chooses a password, receives a unique fictional corporate email/login alias, then signs in with their directory-assigned role and account. The frontend and backend are connected to the existing SQLite ticket workflow; supervisor approvals are recorded with authenticated identity. Role changes are not self-service. This is a local HTTP server bound to 127.0.0.1, not a production deployment or real mailbox creation. 73 automated tests, including real local HTTP activation, approval and proof attachment flows. Public dashboard, ticket timeline, proof preview, report CSV download and knowledge search verified through the deployed browser.
 
 ## v0.7: Agent routing sandbox
 Three deterministic task agents demonstrate evidence-based alternate diagnoses, exact-message approval, five-minute reminders, supervisor escalation with analyst CC, mock correspondence and verified fixture proof. The public demo is a recorded simulation and the local portal is not connected to a live agent runtime. No real email, external approval, or financial write is performed. Core tests remain dependency-free; optional Pillow renders illustrative receipt PNGs. See [agent workflow](docs/AGENT_WORKFLOW.md).
+
+## v0.8: Evidence-led operations intelligence
+The owner designed a six-capability workflow: correlate time-clustered breaks into a proposed parent without changing child deadlines; investigate causal alternatives rather than assume a system update caused the incident; prioritize long external dependencies before ready short tasks; reconcile contradictory email/report evidence and draft clarifications; retrieve comparable verified cases and independently validate proposed quantities; categorize recurring breaks and normalize rates by transaction volume to guide prevention. The linked synthetic demo and deterministic functions demonstrate the controls, not a connected LLM, real mail or trained predictive model. See [process and decisions](docs/INTELLIGENCE_WORKFLOW.md).

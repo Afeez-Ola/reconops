@@ -56,3 +56,6 @@ The synthetic cutoffs/FX rates are not market calendars; multi-trade allocations
 - `knowledge.py`: role-scoped current-day operational report, CSV output, searchable playbooks and case history; no historical reconstruction or automatic authoritative knowledge publication for open cases.
 - `proofs` SQLite table: attachment ID, ticket/account access via existing ticket relationship, actor, timestamp, content type, size, hash and local image bytes. Proof attachment creates a timestamped event and counts as analyst activity. Public demo image selection uses temporary browser object URLs and does not transmit files.
 - Public Worker serves the generated synthetic snapshot, structured record routes (fragment identifiers), local image preview, sample report and knowledge book. No public backend, employee database, secrets or real identity provider.
+
+## v0.8 intelligence boundary
+`intelligence.py` is read-only and returns typed synthetic advisory data consumed by the static dashboard generator. It does not modify TicketStore, call a model or transmit email. Independent validation reads original fixture evidence; human authorization and existing correction controls remain separate. See [intelligence workflow](INTELLIGENCE_WORKFLOW.md).

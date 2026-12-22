@@ -40,3 +40,6 @@ Click a ticket to view its record and timeline, including waiting and not-starte
 
 ## Agent routing replay
 [Open the agent-assisted scenario](https://reconops-demo.afeezbolajiola.workers.dev/#agents). Start at minute zero, advance five minutes at a time, inspect the supervisor escalation at minute 15 and the mock email evidence at minute 22. The ticket stays open. This is a fixed synthetic scenario, not connected to an actual custodian, broker or email service. Core tests cover the agent policy; optional Pillow generates the simulated email receipt graphics.
+
+## Operations intelligence scenario
+Run `python intelligence.py` and `python dashboard.py`, then open Operations_Dashboard.html and select Operations intelligence. See the 50-child incident, inspect original deadlines and competing hypotheses, compare 45- and 5-minute tasks, expand conflicting source documents, review the rejected correction and compare normalized custodian rates. This scenario is separate fictional data. [Full walkthrough](INTELLIGENCE_WORKFLOW.md).
