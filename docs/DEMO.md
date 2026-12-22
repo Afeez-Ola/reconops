@@ -37,3 +37,6 @@ No mailbox, LinkedIn post, custodian ticket or live financial record is created 
 
 ### Additional workflow capabilities
 Click a ticket to view its record and timeline, including waiting and not-started steps. In the public demo, proof images are local previews only; in the authenticated portal, an authorized analyst can attach bounded PNG/JPEG/WebP images that persist locally with an audit event. Use only fictional proof. A supervisor sees **Generate daily report** and downloads a scoped current-day CSV. All authorized account users can search the Knowledge book for reusable playbooks and case history. Unresolved cases are explicitly investigation only.
+
+## Agent routing replay
+[Open the agent-assisted scenario](https://reconops-demo.afeezbolajiola.workers.dev/#agents). Start at minute zero, advance five minutes at a time, inspect the supervisor escalation at minute 15 and the mock email evidence at minute 22. The ticket stays open. This is a fixed synthetic scenario, not connected to an actual custodian, broker or email service. Core tests cover the agent policy; optional Pillow generates the simulated email receipt graphics.

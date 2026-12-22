@@ -30,7 +30,7 @@ input{width:230px}.secondary,.back{min-height:44px;border:1px solid #79969a;bord
 [hidden]{display:none!important}
 .crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:0 0 14px}.crumbs .back{min-height:44px}.record-title{margin-bottom:20px}.record-title h1{font-size:clamp(25px,4vw,34px);overflow-wrap:anywhere}.record-title p{margin:7px 0 0}.flagrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.record-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);background:#f9fbfb;margin-bottom:18px}.record-toolbar b{font-size:14px}
 .record-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:18px;align-items:start}
-.panel{background:white;border:1px solid var(--line);margin-bottom:18px}.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);background:#f7faf9}.panel-body{padding:18px}
+.panel{background:white;border:1px solid var(--line);margin-bottom:18px}.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);background:#f7faf9}.panel-body{padding:18px}.details{border:1px solid var(--line);padding:14px;margin:12px 0}.details p{overflow-wrap:anywhere}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin:0}.fields dt{color:var(--muted);font-size:13px;margin:0 0 5px;font-weight:600}.fields dd{margin:0;font-size:15px;padding:9px 10px;background:#f3f6f7;border:1px solid #d5e0e1;border-radius:3px;min-height:44px;overflow-wrap:anywhere}
 .evidence-table{min-width:0;font-size:14px}.evidence-table th,.evidence-table td{padding:10px 8px;overflow-wrap:anywhere}.evidence-table th:first-child{width:32%}.evidence-table td{font-variant-numeric:tabular-nums}
 .activity{list-style:none;padding:0;margin:0}.event{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;position:relative;padding:0 0 20px}.event:not(:last-child)::before{content:"";position:absolute;left:8px;top:17px;bottom:0;width:1px;background:#b9ccce}.event-dot{width:17px;height:17px;border-radius:50%;background:#e7f2ef;border:2px solid #26746a;margin-top:3px;z-index:1}.workflow{list-style:none;padding:0;margin:0 0 20px}.workflow li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:0 0 14px;position:relative}.workflow li:not(:last-child)::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:1px;background:#c4d2d3}.step-dot{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #9aafb1;color:#526773;font-size:12px;background:white;z-index:1}.step-dot.complete{background:#166a56;color:white;border-color:#166a56}.step-dot.waiting{background:#fff1cf;border:2px solid #936717;color:#63470b}.step-title{font-size:14px;font-weight:650}.step-state{font-size:12px;font-weight:650}.step-state.waiting{color:#936717}.step-state.complete{color:#166a56}.step-state.not_started{color:#64767c}.proof-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}.proof-item{border:1px solid var(--line);border-radius:4px;padding:10px;overflow-wrap:anywhere}.proof-item img{width:100%;height:130px;object-fit:contain;background:#f2f6f7}.proof-item button{margin-top:8px}.file-input{display:block;width:100%;height:auto;min-height:44px}.event h3{font-size:15px;margin-bottom:3px}.event p{font-size:14px;margin:7px 0 0;overflow-wrap:anywhere}.event .meta{font-size:12px;color:var(--muted)}
@@ -43,7 +43,7 @@ input{width:230px}.secondary,.back{min-height:44px;border:1px solid #79969a;bord
 <button class="nav-btn active" data-view="all">All active tickets <span class="nav-count" id="nav-all"></span></button>
 <button class="nav-btn" data-view="sla">SLA risk &amp; breaches <span class="nav-count" id="nav-sla"></span></button>
 <button class="nav-btn" data-view="approval">Awaiting approval <span class="nav-count" id="nav-approval"></span></button>
-<button class="nav-btn" data-view="stale">Stale tickets <span class="nav-count" id="nav-stale"></span></button><button class="nav-btn" id="nav-reports">Daily report <span class="nav-count">Demo</span></button><button class="nav-btn" id="nav-knowledge">Knowledge book</button></aside>
+<button class="nav-btn" data-view="stale">Stale tickets <span class="nav-count" id="nav-stale"></span></button><button class="nav-btn" id="nav-reports">Daily report <span class="nav-count">Demo</span></button><button class="nav-btn" id="nav-knowledge">Knowledge book</button><button class="nav-btn" id="nav-agents">Agent routing <span class="nav-count">Demo</span></button></aside>
 <main><div id="queue-page">
 <div class="heading"><div><h1>Operations dashboard</h1><p class="muted" id="asof"></p></div><span class="chip">Synthetic data</span></div>
 <div class="metrics" aria-label="Manager overview">
@@ -67,7 +67,11 @@ input{width:230px}.secondary,.back{min-height:44px;border:1px solid #79969a;bord
 <section class="panel"><div class="panel-head"><h2>Proof attachments</h2></div><div class="panel-body"><p class="muted">Try attaching fictional proof images. The public demo only previews files locally in this tab; nothing is uploaded to a server, shared, or retained after reload.</p><label for="proof-input">Select images (PNG, JPG or WebP, up to 2 MB each)</label><input id="proof-input" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple><p id="proof-message" class="muted" role="status"></p><div id="proof-list" class="proof-list"></div></div></section>
 </div><div><section class="panel"><div class="panel-head"><h2>Workflow timeline</h2><div id="workflow-summary" class="muted"></div></div><div class="panel-body"><ol class="workflow" id="workflow-list"></ol><h2>Activity history</h2><div class="muted" id="activity-count"></div><ol class="activity" id="activity-list"></ol></div></section></div></div>
 </div><div id="report-page" hidden><div class="heading"><div><h1>Daily operational report</h1><p id="report-asof" class="muted"></p></div><span class="chip">Supervisor report · Synthetic preview</span></div><section class="panel"><div class="panel-head"><h2>Daily summary</h2></div><div class="panel-body"><dl class="fields" id="report-fields"></dl><button class="secondary" id="download-report">Download CSV report</button><p class="note">Current synthetic snapshot plus today's creations and closures. In the authenticated local portal, daily reporting is restricted to supervisors.</p></div></section><section class="panel"><div class="panel-head"><h2>Exception SLA listing</h2></div><div class="tablewrap"><table><thead><tr><th>Ticket</th><th>Status</th><th>Priority</th><th>Deadline UTC</th><th>SLA remaining</th><th>Exposure EUR</th></tr></thead><tbody id="report-rows"></tbody></table></div></section></div>
-<div id="knowledge-page" hidden><div class="heading"><div><h1>Knowledge book</h1><p class="muted">Reusable investigation guidance and synthetic historical cases.</p></div><span class="chip">Training library</span></div><div class="bar"><label for="knowledge-search">Search articles or issues<input id="knowledge-search" type="search" placeholder="Quantity mismatch, trade ID..."></label></div><div id="knowledge-list"></div></div></main></div>
+<div id="knowledge-page" hidden><div class="heading"><div><h1>Knowledge book</h1><p class="muted">Reusable investigation guidance and synthetic historical cases.</p></div><span class="chip">Training library</span></div><div class="bar"><label for="knowledge-search">Search articles or issues<input id="knowledge-search" type="search" placeholder="Quantity mismatch, trade ID..."></label></div><div id="knowledge-list"></div></div>
+<div id="agents-page" hidden><div class="heading"><div><h1>Agent-assisted investigation</h1><p class="muted">Simulated settlement-critical case · no live email, no autonomous ledger writes</p></div><span class="chip">Policy-gated sandbox</span></div>
+<section class="panel"><div class="panel-head"><h2>Walk through the approval routing</h2></div><div class="panel-body"><label for="agent-clock">Simulated minutes since detection: <strong id="agent-time"></strong></label><input id="agent-clock" type="range" min="0" max="30" step="1" value="0" style="width:100%;height:44px"><div class="fields"><div><dt>Settlement deadline</dt><dd id="agent-left"></dd></div><div><dt>Current communication state</dt><dd id="agent-state"></dd></div></div><div class="flagrow"><button id="agent-start" class="secondary">Start at detection</button><button id="agent-next" class="secondary">Advance 5 minutes</button><button id="agent-end" class="secondary">Show final outcome</button></div><p class="note">This slider replays a recorded fictional case. No action sends a real message or changes a ticket. In the case, the assigned analyst does not respond, so the supervisor is alerted and copies the analyst; the supervisor approves both exact draft messages at minute 17. Reminders then stop.</p></div></section>
+<div class="record-grid"><div><section class="panel"><div class="panel-head"><h2>Investigation agent · alternatives</h2></div><div class="panel-body" id="agent-diagnoses"></div></section><section class="panel"><div class="panel-head"><h2>Communication agent · approved-template requests</h2></div><div class="panel-body" id="agent-comms"></div></section></div><div><section class="panel"><div class="panel-head"><h2>Routing and reminders</h2></div><div class="panel-body"><ol class="activity" id="agent-alerts"></ol></div></section></div></div>
+<section class="panel"><div class="panel-head"><h2>Resolution agent · evidence for analyst review</h2></div><div class="panel-body" id="agent-evidence"></div></section></div></main></div>
 <script type="application/json" id="data">__DATA_JSON__</script>
 <script>
 "use strict";
@@ -128,7 +132,7 @@ function renderWorkflow(r){
  body.append(el("div",step.owner+(step.at?" · "+fmtDate(step.at):""),"muted"));list.append(li)}
  $("workflow-summary").textContent=done+" of "+(r.workflow||[]).length+" stages completed";
 }
-function showPanel(id){for(const key of ["queue-page","record-page","report-page","knowledge-page"])$(key).hidden=key!==id;window.scrollTo(0,0)}
+function showPanel(id){for(const key of ["queue-page","record-page","report-page","knowledge-page","agents-page"])$(key).hidden=key!==id;window.scrollTo(0,0)}
 function renderReport(){
  showPanel("report-page");
  const rep=d.report||{};$("report-asof").textContent=fmtDate(rep.period_start)+" to "+fmtDate(rep.as_of);
@@ -154,6 +158,25 @@ function renderKnowledge(){
   card.append(head,body);list.append(card);
  }
  if(!items.length)list.append(el("p","No matching knowledge articles.","muted"));
+}
+function renderAgentPage(){
+ showPanel("agents-page");const a=d.agents;
+ if(!a){$("agent-state").textContent="No simulation fixture available.";return}
+ const minute=Number($("agent-clock").value),c=a.cases[0],start=Date.parse(c.created_at),seen=t=>Date.parse(t)<=start+minute*60000;
+ $("agent-time").textContent=minute+" min";$("agent-left").textContent=Math.max(0,30-minute)+" minutes";
+ $("agent-state").textContent=minute>=22?"Evidence ready · analyst must review manually":minute>=17?"Approved queries sent (simulation)":minute>=15?"Escalated to supervisor · analyst copied":"Waiting for analyst approval";
+ const diagnoses=$("agent-diagnoses");diagnoses.replaceChildren();
+ for(const h of c.diagnoses){const section=el("section",undefined,"details");section.append(el("h3",h.hypothesis),badge(h.conclusion,"medium"),el("p","Supporting observations: "+h.evidence_for.join(" ")),el("p","Limits / counter-evidence: "+h.evidence_against.join(" ")),el("p","Next check: "+h.next_check));diagnoses.append(section)}
+ const comms=$("agent-comms");comms.replaceChildren();
+ for(const draft of a.drafts){const sent=a.mail.find(m=>m.draft_id===draft.draft_id&&m.direction==="OUTBOUND"),received=a.mail.find(m=>m.draft_id===draft.draft_id&&m.direction==="INBOUND");
+ const status=received&&seen(received.at)?"Reply recorded":sent&&seen(sent.at)?"Approved and sent (simulated)":"Approval pending";
+ const block=el("section",undefined,"details");block.append(el("h3",label(draft.recipient_kind)+" query"),badge(status,status==="Approval pending"?"medium":"low"),el("p","To: "+draft.recipient),el("p",draft.subject),el("p",draft.body));if(sent&&seen(sent.at))block.append(el("p","Approved by "+draft.approved_by+" · "+fmtDate(sent.at),"muted"));comms.append(block)}
+ const alerts=$("agent-alerts");alerts.replaceChildren();
+ for(const evt of a.alerts.filter(x=>seen(x.at))){const li=el("li",undefined,"event"),body=el("div");li.append(el("span",undefined,"event-dot"),body);body.append(el("h3",label(evt.kind)),el("div",fmtDate(evt.at),"meta"),el("p","To: "+evt.recipient+(evt.cc?" · CC: "+evt.cc:"")),el("p",evt.message));alerts.append(li)}
+ const ev=$("agent-evidence");ev.replaceChildren();
+ for(const m of a.mail.filter(m=>m.direction==="INBOUND"&&seen(m.at))){const block=el("section",undefined,"details");block.append(el("h3",m.subject),el("p","From: "+m.sender+" · "+fmtDate(m.at)),el("p",m.body),el("p","Verified fixture thread: "+m.thread_id+" · Message: "+m.message_id,"muted"));const p=a.proof_images.find(x=>x.filename===m.message_id+".png");if(p){const img=el("img");img.src="data:image/png;base64,"+p.base64;img.alt="Rendered synthetic email receipt";img.style.maxWidth="100%";block.append(img,el("p","Synthetic receipt rendering · original message retained in the sandbox.","muted"))}ev.append(block)}
+ if(!ev.children.length)ev.append(el("p","Waiting for confirmed correspondence. The agent cannot advance the financial ticket.","muted"));
+ else ev.append(el("p","Analyst review required: ticket remains Open. No correction or automatic progression.","ok"));
 }
 function renderRecord(r){
  showPanel("record-page");activeTicket=r.ticket_id;$("proof-message").textContent="";$("proof-input").value="";renderProofs();renderWorkflow(r);
@@ -181,7 +204,7 @@ function renderRecord(r){
 }
 function showQueue(){showPanel("queue-page");renderQueue();}
 function navigateTicket(ticket){window.location.hash="ticket/"+encodeURIComponent(ticket);}
-function route(){const hash=window.location.hash.slice(1);if(hash==="reports"){renderReport();return}if(hash==="knowledge"){renderKnowledge();return}if(hash.startsWith("ticket/")){const id=decodeURIComponent(hash.slice(7));const r=d.rows.find(x=>x.ticket_id===id);if(r){renderRecord(r);return}}showQueue()}
+function route(){const hash=window.location.hash.slice(1);if(hash==="agents"){renderAgentPage();return}if(hash==="reports"){renderReport();return}if(hash==="knowledge"){renderKnowledge();return}if(hash.startsWith("ticket/")){const id=decodeURIComponent(hash.slice(7));const r=d.rows.find(x=>x.ticket_id===id);if(r){renderRecord(r);return}}showQueue()}
 function renderQueue(){const q=$("search").value.trim().toLowerCase(),v=$("view").value,p=$("priority").value;
  for(const btn of document.querySelectorAll(".nav-btn")){btn.classList.toggle("active",btn.dataset.view===v);btn.setAttribute("aria-current",btn.dataset.view===v?"page":"false")}
  const rows=d.rows.filter(r=>(p==="all"||p===r.priority)&&(!q||[r.ticket_id,r.account,r.fund_id||"",r.custodian_id||"",r.issue].join(" ").toLowerCase().includes(q))&&(v==="all"||v==="sla"&&(r.sla_breached||r.sla_at_risk)||v==="approval"&&r.awaiting_approval||v==="stale"&&r.stale));
@@ -192,6 +215,8 @@ for(const id of ["view","priority","search"])$(id).addEventListener("input",rend
 $("reset").addEventListener("click",()=>{$("view").value="all";$("priority").value="all";$("search").value="";renderQueue()});
 for(const btn of document.querySelectorAll(".nav-btn"))btn.addEventListener("click",()=>{$("view").value=btn.dataset.view;window.location.hash="";showQueue()});
 $("back").addEventListener("click",()=>{window.location.hash="";showQueue()});
+$("nav-agents").addEventListener("click",()=>{window.location.hash="agents";renderAgentPage()});
+$("agent-clock").addEventListener("input",renderAgentPage);$("agent-start").addEventListener("click",()=>{$("agent-clock").value=0;renderAgentPage()});$("agent-next").addEventListener("click",()=>{$("agent-clock").value=Math.min(30,Number($("agent-clock").value)+5);renderAgentPage()});$("agent-end").addEventListener("click",()=>{$("agent-clock").value=30;renderAgentPage()});
 $("nav-reports").addEventListener("click",()=>{window.location.hash="reports";renderReport()});
 $("nav-knowledge").addEventListener("click",()=>{window.location.hash="knowledge";renderKnowledge()});
 $("download-report").addEventListener("click",downloadReport);$("knowledge-search").addEventListener("input",renderKnowledge);

@@ -134,5 +134,7 @@ if __name__=="__main__":
             a.pop("ticket_id",None)
             a["summary"]="Independent synthetic closure scenario, not the current dashboard ticket; both parties confirmed the matched rerun."
         metrics["knowledge"]+=closed_case_articles
+        agent_path=Path(__file__).with_name("demo-agents.json")
+        if agent_path.exists():metrics["agents"]=json.loads(agent_path.read_text(encoding="utf-8"))
     args.out.write_text(render_html(metrics),encoding="utf-8")
     print(json.dumps({k:v for k,v in metrics.items() if k!="rows"},indent=2))
