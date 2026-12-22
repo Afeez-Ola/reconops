@@ -1,0 +1,32 @@
+# Run the portfolio demo locally
+
+Requirements: Python 3.10+ and a browser. No third-party dependencies.
+
+```bash
+python -m unittest -v
+python portal.py
+```
+
+Open http://127.0.0.1:8000. Click **Activate your preapproved employee account**. Use one of these fictional directory entries:
+
+| Employee ID | First | Last | Contact email | Assigned role |
+|---|---|---|---|---|
+| EMP-001 | Ava | Morgan | ava.morgan@example.test | Fund analyst |
+| EMP-002 | Noah | Reed | noah.reed@example.test | Supervisor |
+| EMP-003 | Mira | Patel | mira.patel@example.test | Custodian analyst |
+| EMP-004 | Leo | Taylor | leo.taylor@example.test | Auditor |
+| EMP-005 | Ava | Morgan | ava.morgan2@example.test | Fund analyst, separate F002 account |
+
+From the local operator terminal, read the newest verification JSON under the private `instance/outbox/` directory, then enter its code and choose a password **only for this demo**. No real email is sent. The corporate username appears after activation (e.g. ava.morgan@recon.example). Sign in with that assigned name and the chosen password. No role selection.
+
+Try the seeded quantity mismatch pending approval. Sign in as an analyst; the approval action is unavailable. Activate the supervisor and approve after reviewing its evidence. Return to the ticket history. The approval is recorded with the authenticated actor and the issue moves to approved-for-correction, but no ledger write occurs. Sign in as the F002 employee: the F001 queue is not exposed.
+
+Use a separate instance directory to reset the demo without deleting existing data: `python portal.py --instance instance-demo2 --port 8001`.
+
+Read-only offline dashboard:
+```bash
+python dashboard.py
+```
+Open Operations_Dashboard.html. Filter on SLA, pending approval, stale tickets and priority; click an exception for evidence.
+
+No mailbox, LinkedIn post, custodian ticket or live financial record is created by this demo.

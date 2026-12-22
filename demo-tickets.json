@@ -1,0 +1,257 @@
+{
+  "simulation": true,
+  "as_of": "2026-12-22T10:00:00+00:00",
+  "note": "Illustrative FX rates and cutoffs; no external ticket sent or records changed.",
+  "tickets": [
+    {
+      "ticket_id": "REC-9790BB7E78",
+      "creator": "recon-engine",
+      "created_at": "2026-12-22T10:00:00+00:00",
+      "owner": "Operations queue",
+      "status": "APPROVED_FOR_CORRECTION",
+      "issue": {
+        "status": "QUANTITY_MISMATCH",
+        "account": "F001",
+        "fund_id": "102",
+        "custodian_id": "102",
+        "fund_quantity": "200",
+        "custodian_quantity": "180",
+        "differences": {
+          "quantity": {
+            "fund": "200",
+            "custodian": "180"
+          }
+        },
+        "broker_evidence": [
+          {
+            "account": "F001",
+            "trade_id": "B102",
+            "execution_id": "E102",
+            "instrument": "MSFT",
+            "side": "BUY",
+            "quantity": "190",
+            "price": "450",
+            "currency": "USD",
+            "executed_at": "2026-12-21T10:00:00+00:00"
+          }
+        ],
+        "proposed_correction": null,
+        "disposition": "REVIEW_REQUIRED",
+        "applied": false
+      },
+      "exposure_eur": "8100.00",
+      "fx_eur_per_unit": {
+        "EUR": "1",
+        "USD": "0.90"
+      },
+      "priority": "HIGH",
+      "sla_hours": 1,
+      "deadline": "2026-12-22T10:30:00+00:00",
+      "settlement_cutoff": "2026-12-22T10:30:00+00:00",
+      "overdue": false,
+      "priority_reasons": [
+        "exposure=MEDIUM",
+        "settlement=HIGH"
+      ],
+      "draft_request": "DRAFT ONLY: Please verify execution E102. Fund 200, custodian 180, broker 190 shares. Confirm execution quantity and provide reference.",
+      "verification": {
+        "broker_reference": "DEMO-BROKER-E102",
+        "broker_quantity": "190",
+        "custodian_response_reference": "DEMO-CUSTODIAN-CONFIRMATION",
+        "custodian_confirmed_quantity": "190"
+      },
+      "proposal": {
+        "proposed_by": "Analyst-A",
+        "corrections": [
+          {
+            "source": "fund",
+            "field": "quantity",
+            "from": "200",
+            "to": "190",
+            "external_request_only": false
+          },
+          {
+            "source": "custodian",
+            "field": "quantity",
+            "from": "180",
+            "to": "190",
+            "external_request_only": true
+          }
+        ],
+        "approved_by": "Reviewer-B"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T10:00:00+00:00",
+          "actor": "recon-engine",
+          "event": "CREATED",
+          "details": "QUANTITY_MISMATCH"
+        },
+        {
+          "at": "2026-12-22T10:01:00+00:00",
+          "actor": "Analyst-A",
+          "event": "REQUEST_VERIFICATION",
+          "details": {
+            "request": "DRAFT ONLY: Please verify execution E102. Fund 200, custodian 180, broker 190 shares. Confirm execution quantity and provide reference."
+          }
+        },
+        {
+          "at": "2026-12-22T10:03:00+00:00",
+          "actor": "Analyst-A",
+          "event": "RECORD_VERIFICATION",
+          "details": {
+            "broker_reference": "DEMO-BROKER-E102",
+            "broker_quantity": "190",
+            "custodian_response_reference": "DEMO-CUSTODIAN-CONFIRMATION",
+            "custodian_confirmed_quantity": "190"
+          }
+        },
+        {
+          "at": "2026-12-22T10:05:00+00:00",
+          "actor": "Analyst-A",
+          "event": "PROPOSE_CORRECTION",
+          "details": {}
+        },
+        {
+          "at": "2026-12-22T10:07:00+00:00",
+          "actor": "Reviewer-B",
+          "event": "APPROVE",
+          "details": {}
+        }
+      ],
+      "source_records_modified": false
+    },
+    {
+      "ticket_id": "REC-D7956002A6",
+      "creator": "recon-engine",
+      "created_at": "2026-12-22T10:00:00+00:00",
+      "owner": "Operations queue",
+      "status": "OPEN",
+      "issue": {
+        "status": "MISSING_AT_CUSTODIAN",
+        "account": "F001",
+        "fund_id": "103",
+        "custodian_id": null,
+        "fund_quantity": "150",
+        "custodian_quantity": null,
+        "candidate_ids": [],
+        "disposition": "REVIEW_REQUIRED",
+        "applied": false
+      },
+      "exposure_eur": "24300.00",
+      "fx_eur_per_unit": {
+        "EUR": "1",
+        "USD": "0.90"
+      },
+      "priority": "MEDIUM",
+      "sla_hours": 4,
+      "deadline": "2026-12-22T14:00:00+00:00",
+      "settlement_cutoff": "2026-12-23T22:00:00+00:00",
+      "overdue": false,
+      "priority_reasons": [
+        "exposure=MEDIUM",
+        "settlement=LOW"
+      ],
+      "draft_request": null,
+      "verification": null,
+      "proposal": null,
+      "history": [
+        {
+          "at": "2026-12-22T10:00:00+00:00",
+          "actor": "recon-engine",
+          "event": "CREATED",
+          "details": "MISSING_AT_CUSTODIAN"
+        }
+      ],
+      "source_records_modified": false
+    },
+    {
+      "ticket_id": "REC-A11D42C30B",
+      "creator": "recon-engine",
+      "created_at": "2026-12-22T10:00:00+00:00",
+      "owner": "Operations queue",
+      "status": "OPEN",
+      "issue": {
+        "status": "ID_MAPPING_CANDIDATE",
+        "account": "F001",
+        "fund_id": "105",
+        "custodian_id": "C905",
+        "fund_quantity": "25",
+        "custodian_quantity": "25",
+        "execution_id": "E105",
+        "quantity_matches": true,
+        "disposition": "REVIEW_REQUIRED",
+        "applied": false
+      },
+      "exposure_eur": "4950.00",
+      "fx_eur_per_unit": {
+        "EUR": "1",
+        "USD": "0.90"
+      },
+      "priority": "MEDIUM",
+      "sla_hours": 4,
+      "deadline": "2026-12-22T14:00:00+00:00",
+      "settlement_cutoff": "2026-12-23T22:00:00+00:00",
+      "overdue": false,
+      "priority_reasons": [
+        "exposure=MEDIUM",
+        "settlement=LOW"
+      ],
+      "draft_request": null,
+      "verification": null,
+      "proposal": null,
+      "history": [
+        {
+          "at": "2026-12-22T10:00:00+00:00",
+          "actor": "recon-engine",
+          "event": "CREATED",
+          "details": "ID_MAPPING_CANDIDATE"
+        }
+      ],
+      "source_records_modified": false
+    },
+    {
+      "ticket_id": "REC-7FEE0B0B8C",
+      "creator": "recon-engine",
+      "created_at": "2026-12-22T10:00:00+00:00",
+      "owner": "Operations queue",
+      "status": "OPEN",
+      "issue": {
+        "status": "MISSING_AT_FUND",
+        "account": "F001",
+        "fund_id": null,
+        "custodian_id": "104",
+        "fund_quantity": null,
+        "custodian_quantity": "50",
+        "disposition": "REVIEW_REQUIRED",
+        "applied": false
+      },
+      "exposure_eur": "18000.00",
+      "fx_eur_per_unit": {
+        "EUR": "1",
+        "USD": "0.90"
+      },
+      "priority": "MEDIUM",
+      "sla_hours": 4,
+      "deadline": "2026-12-22T14:00:00+00:00",
+      "settlement_cutoff": "2026-12-23T22:00:00+00:00",
+      "overdue": false,
+      "priority_reasons": [
+        "exposure=MEDIUM",
+        "settlement=LOW"
+      ],
+      "draft_request": null,
+      "verification": null,
+      "proposal": null,
+      "history": [
+        {
+          "at": "2026-12-22T10:00:00+00:00",
+          "actor": "recon-engine",
+          "event": "CREATED",
+          "details": "MISSING_AT_FUND"
+        }
+      ],
+      "source_records_modified": false
+    }
+  ]
+}

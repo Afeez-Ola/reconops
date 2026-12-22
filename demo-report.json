@@ -1,0 +1,88 @@
+{
+  "counts": {
+    "ID_MAPPING_CANDIDATE": 1,
+    "MATCHED": 1,
+    "MISSING_AT_CUSTODIAN": 1,
+    "MISSING_AT_FUND": 1,
+    "QUANTITY_MISMATCH": 1
+  },
+  "records": [
+    {
+      "status": "MATCHED",
+      "account": "F001",
+      "fund_id": "101",
+      "custodian_id": "101",
+      "fund_quantity": "100",
+      "custodian_quantity": "100"
+    },
+    {
+      "status": "QUANTITY_MISMATCH",
+      "account": "F001",
+      "fund_id": "102",
+      "custodian_id": "102",
+      "fund_quantity": "200",
+      "custodian_quantity": "180",
+      "differences": {
+        "quantity": {
+          "fund": "200",
+          "custodian": "180"
+        }
+      },
+      "broker_evidence": [
+        {
+          "account": "F001",
+          "trade_id": "B102",
+          "execution_id": "E102",
+          "instrument": "MSFT",
+          "side": "BUY",
+          "quantity": "180",
+          "price": "450",
+          "currency": "USD",
+          "executed_at": "2026-12-21T10:00:00+00:00"
+        }
+      ],
+      "proposed_correction": {
+        "target": "fund",
+        "field": "quantity",
+        "from": "200",
+        "to": "180"
+      },
+      "disposition": "REVIEW_REQUIRED",
+      "applied": false
+    },
+    {
+      "status": "MISSING_AT_CUSTODIAN",
+      "account": "F001",
+      "fund_id": "103",
+      "custodian_id": null,
+      "fund_quantity": "150",
+      "custodian_quantity": null,
+      "candidate_ids": [],
+      "disposition": "REVIEW_REQUIRED",
+      "applied": false
+    },
+    {
+      "status": "ID_MAPPING_CANDIDATE",
+      "account": "F001",
+      "fund_id": "105",
+      "custodian_id": "C905",
+      "fund_quantity": "25",
+      "custodian_quantity": "25",
+      "execution_id": "E105",
+      "quantity_matches": true,
+      "disposition": "REVIEW_REQUIRED",
+      "applied": false
+    },
+    {
+      "status": "MISSING_AT_FUND",
+      "account": "F001",
+      "fund_id": null,
+      "custodian_id": "104",
+      "fund_quantity": null,
+      "custodian_quantity": "50",
+      "disposition": "REVIEW_REQUIRED",
+      "applied": false
+    }
+  ],
+  "source_records_modified": false
+}

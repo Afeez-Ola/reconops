@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "tickets": [
+    {
+      "ticket_id": "REC-555BA4EB9D6FC192",
+      "issue_key": "[\"F001\",\"102\",\"102\",\"QUANTITY_MISMATCH\"]",
+      "status": "CLOSED",
+      "payload": "{\"ticket_id\": \"REC-555BA4EB9D6FC192\", \"creator\": \"recon-engine\", \"created_at\": \"2026-12-22T10:00:00+00:00\", \"owner\": \"Operations queue\", \"status\": \"CLOSED\", \"issue\": {\"status\": \"QUANTITY_MISMATCH\", \"account\": \"F001\", \"fund_id\": \"102\", \"custodian_id\": \"102\", \"fund_quantity\": \"200\", \"custodian_quantity\": \"180\", \"differences\": {\"quantity\": {\"fund\": \"200\", \"custodian\": \"180\"}}, \"broker_evidence\": [{\"account\": \"F001\", \"trade_id\": \"B102\", \"execution_id\": \"E102\", \"instrument\": \"MSFT\", \"side\": \"BUY\", \"quantity\": \"180\", \"price\": \"450\", \"currency\": \"USD\", \"executed_at\": \"2026-12-21T10:00:00+00:00\"}], \"proposed_correction\": {\"target\": \"fund\", \"field\": \"quantity\", \"from\": \"200\", \"to\": \"180\"}, \"disposition\": \"REVIEW_REQUIRED\", \"applied\": false}, \"exposure_eur\": \"8100.00\", \"fx_eur_per_unit\": {\"EUR\": \"1\", \"USD\": \"0.90\"}, \"priority\": \"MEDIUM\", \"sla_hours\": 4, \"deadline\": \"2026-12-22T14:00:00+00:00\", \"settlement_cutoff\": \"2026-12-24T10:00:00+00:00\", \"overdue\": true, \"priority_reasons\": [\"exposure=MEDIUM\", \"settlement=LOW\"], \"draft_request\": null, \"verification\": null, \"proposal\": null, \"history\": [{\"at\": \"2026-12-22T10:00:00+00:00\", \"actor\": \"recon-engine\", \"event\": \"CREATED\", \"details\": \"QUANTITY_MISMATCH\"}], \"source_records_modified\": false, \"last_observed_at\": \"2026-12-23T10:05:00+00:00\", \"matched_record\": {\"status\": \"MATCHED\", \"account\": \"F001\", \"fund_id\": \"102\", \"custodian_id\": \"102\", \"fund_quantity\": \"180\", \"custodian_quantity\": \"180\"}, \"closed_at\": \"2026-12-23T10:07:00+00:00\"}",
+      "last_seen": "2026-12-23T10:05:00+00:00",
+      "match_run": "run-003",
+      "fund_confirmation": "{\"actor\": \"Analyst-A\", \"reference\": \"DEMO-FUND-CHECK\", \"run_id\": \"run-003\", \"at\": \"2026-12-23T10:06:00+00:00\"}",
+      "custodian_confirmation": "{\"actor\": \"Analyst-B\", \"reference\": \"DEMO-CUSTODIAN-CHECK\", \"run_id\": \"run-003\", \"at\": \"2026-12-23T10:07:00+00:00\"}"
+    }
+  ],
+  "history": [
+    {
+      "event_id": 1,
+      "ticket_id": "REC-555BA4EB9D6FC192",
+      "at": "2026-12-22T10:00:00+00:00",
+      "kind": "CREATED",
+      "actor": "recon-engine",
+      "detail": "{\"run_id\": \"run-001\"}"
+    },
+    {
+      "event_id": 2,
+      "ticket_id": "REC-555BA4EB9D6FC192",
+      "at": "2026-12-23T10:00:00+00:00",
+      "kind": "REOBSERVED",
+      "actor": "recon-engine",
+      "detail": "{\"changed\": false, \"deadline\": \"2026-12-22T14:00:00+00:00\", \"priority\": \"MEDIUM\", \"run_id\": \"run-002\"}"
+    },
+    {
+      "event_id": 3,
+      "ticket_id": "REC-555BA4EB9D6FC192",
+      "at": "2026-12-23T10:05:00+00:00",
+      "kind": "MATCH_OBSERVED",
+      "actor": "recon-engine",
+      "detail": "{\"record\": {\"account\": \"F001\", \"custodian_id\": \"102\", \"custodian_quantity\": \"180\", \"fund_id\": \"102\", \"fund_quantity\": \"180\", \"status\": \"MATCHED\"}, \"run_id\": \"run-003\"}"
+    },
+    {
+      "event_id": 4,
+      "ticket_id": "REC-555BA4EB9D6FC192",
+      "at": "2026-12-23T10:06:00+00:00",
+      "kind": "CONFIRMED_FUND",
+      "actor": "Analyst-A",
+      "detail": "{\"actor\": \"Analyst-A\", \"at\": \"2026-12-23T10:06:00+00:00\", \"reference\": \"DEMO-FUND-CHECK\", \"run_id\": \"run-003\"}"
+    },
+    {
+      "event_id": 5,
+      "ticket_id": "REC-555BA4EB9D6FC192",
+      "at": "2026-12-23T10:07:00+00:00",
+      "kind": "CONFIRMED_CUSTODIAN",
+      "actor": "Analyst-B",
+      "detail": "{\"actor\": \"Analyst-B\", \"at\": \"2026-12-23T10:07:00+00:00\", \"reference\": \"DEMO-CUSTODIAN-CHECK\", \"run_id\": \"run-003\"}"
+    },
+    {
+      "event_id": 6,
+      "ticket_id": "REC-555BA4EB9D6FC192",
+      "at": "2026-12-23T10:07:00+00:00",
+      "kind": "CLOSED",
+      "actor": "recon-engine",
+      "detail": "{\"match_run\": \"run-003\"}"
+    }
+  ]
+}

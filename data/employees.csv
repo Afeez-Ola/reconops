@@ -1,0 +1,6 @@
+employee_id,first_name,last_name,verified_contact,role,account
+EMP-001,Ava,Morgan,ava.morgan@example.test,FUND_ANALYST,F001
+EMP-002,Noah,Reed,noah.reed@example.test,SUPERVISOR,F001
+EMP-003,Mira,Patel,mira.patel@example.test,CUSTODIAN_ANALYST,F001
+EMP-004,Leo,Taylor,leo.taylor@example.test,AUDITOR,F001
+EMP-005,Ava,Morgan,ava.morgan2@example.test,FUND_ANALYST,F002
