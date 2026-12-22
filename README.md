@@ -25,7 +25,7 @@ The ticket workflow displays completed, waiting, and not-started stages, separat
 
 ![Hosted operations intelligence workspace](docs/screenshots/intelligence.jpg)
 
-## Quick start (v0.8)
+## Quick start (v0.9)
 Python 3.10+; no external dependencies.
 
 ```bash
@@ -39,6 +39,7 @@ Open http://127.0.0.1:8000 and use the fictional HR roster in [demo walkthrough]
 - [Architecture and security boundaries](docs/ARCHITECTURE.md)
 - [Agent-assisted workflow and approval rules](docs/AGENT_WORKFLOW.md)
 - [Operations intelligence workflow and control boundaries](docs/INTELLIGENCE_WORKFLOW.md)
+- [Private live-model and paper-broker lab](docs/LIVE_LAB.md) (separate deployment; operator setup required)
 - [Demo walkthrough](docs/DEMO.md)
 - Offline dashboard: `python dashboard.py`, then open Operations_Dashboard.html
 - CLI engine: `python reconcile.py`
@@ -89,3 +90,6 @@ Three deterministic task agents demonstrate evidence-based alternate diagnoses, 
 
 ## v0.8: Evidence-led operations intelligence
 The owner designed a six-capability workflow: correlate time-clustered breaks into a proposed parent without changing child deadlines; investigate causal alternatives rather than assume a system update caused the incident; prioritize long external dependencies before ready short tasks; reconcile contradictory email/report evidence and draft clarifications; retrieve comparable verified cases and independently validate proposed quantities; categorize recurring breaks and normalize rates by transaction volume to guide prevention. The linked synthetic demo and deterministic functions demonstrate the controls, not a connected LLM, real mail or trained predictive model. See [process and decisions](docs/INTELLIGENCE_WORKFLOW.md).
+
+## v0.9: Live model and financial API adapter
+Cloudflare Workers AI inference was successfully verified against fictional evidence using a JSON schema; a separate private operator lab includes an evidence-citation check and independent deterministic quantity veto. A fixed-origin, GET-only Alpaca paper adapter is implemented for orders, fills and positions, with eight additional automated contract tests. The lab route still needs owner activation and paper credentials; the public portfolio remains synthetic. Actual paper API access has not been verified. See [setup, security boundaries and test status](docs/LIVE_LAB.md).

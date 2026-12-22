@@ -109,3 +109,6 @@ In the next design exercise, the owner considered how AI could add value beyond 
 - Recurrence: categorize problems in the knowledge book, recommend prevention and track outcomes. Normalize break rates by transaction volume as well as share of all breaks.
 
 The six-capability implementation and limitations are documented in [Operations intelligence workflow](INTELLIGENCE_WORKFLOW.md).
+
+## Live integrations (v0.9)
+The owner selected actual LLM inference and a financial API in paper mode, rather than a production financial system. Keep brokerage data out of public views and out of model requests; run inference on synthetic evidence with checked source references; preserve the independent quantity check and human approval boundary. The paper adapter is limited to fixed read-only endpoints. See [live lab](LIVE_LAB.md).
