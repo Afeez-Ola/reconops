@@ -39,7 +39,7 @@ Open http://127.0.0.1:8000 and use the fictional HR roster in [demo walkthrough]
 - [Architecture and security boundaries](docs/ARCHITECTURE.md)
 - [Agent-assisted workflow and approval rules](docs/AGENT_WORKFLOW.md)
 - [Operations intelligence workflow and control boundaries](docs/INTELLIGENCE_WORKFLOW.md)
-- [Private live-model and paper-broker lab](docs/LIVE_LAB.md) (separate deployment; operator setup required)
+- [Private live-model and paper-broker lab](docs/LIVE_LAB.md) (private operator access; real LLM verified, paper API authentication pending)
 - [Demo walkthrough](docs/DEMO.md)
 - Offline dashboard: `python dashboard.py`, then open Operations_Dashboard.html
 - CLI engine: `python reconcile.py`
@@ -92,4 +92,4 @@ Three deterministic task agents demonstrate evidence-based alternate diagnoses, 
 The owner designed a six-capability workflow: correlate time-clustered breaks into a proposed parent without changing child deadlines; investigate causal alternatives rather than assume a system update caused the incident; prioritize long external dependencies before ready short tasks; reconcile contradictory email/report evidence and draft clarifications; retrieve comparable verified cases and independently validate proposed quantities; categorize recurring breaks and normalize rates by transaction volume to guide prevention. The linked synthetic demo and deterministic functions demonstrate the controls, not a connected LLM, real mail or trained predictive model. See [process and decisions](docs/INTELLIGENCE_WORKFLOW.md).
 
 ## v0.9: Live model and financial API adapter
-Cloudflare Workers AI inference was successfully verified against fictional evidence using a JSON schema; a separate private operator lab includes an evidence-citation check and independent deterministic quantity veto. A fixed-origin, GET-only Alpaca paper adapter is implemented for orders, fills and positions, with nine additional automated contract tests. The owner activated the separate lab route and reported configuring paper credentials. An empty-body fix is ready for redeployment; actual paper API access has not yet been verified. The public portfolio remains synthetic. See [setup, security boundaries and test status](docs/LIVE_LAB.md).
+Cloudflare Workers AI inference was successfully verified against fictional evidence using a JSON schema; the [separate private operator lab](https://reconops-live.afeezbolajiola.workers.dev/) now runs real model inference with an evidence-citation check and independent deterministic quantity veto (build 0.9.4). A fixed-origin, GET-only Alpaca paper adapter is implemented for orders, fills and positions, with nine additional automated contract tests. Paper credentials are configured, but the latest broker API verification returned HTTP 401, so actual brokerage data retrieval remains unverified. The public portfolio remains synthetic. See [setup, security boundaries and test status](docs/LIVE_LAB.md).
