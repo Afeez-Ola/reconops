@@ -23,6 +23,8 @@ The ticket workflow displays completed, waiting, and not-started stages, separat
 
 - [Operations intelligence](https://reconops-demo.afeezbolajiola.workers.dev/#intelligence): correlated parent incidents, alternative causes, dependency-aware workload triage, conflicting correspondence, verified-case retrieval, independent validation and preventive controls. Separate synthetic cohort; no autonomous financial action.
 
+![Hosted operations intelligence workspace](docs/screenshots/intelligence.jpg)
+
 ## Quick start (v0.8)
 Python 3.10+; no external dependencies.
 

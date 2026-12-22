@@ -183,7 +183,7 @@ function renderIntelligence(){
  root.append(badge(label(p.status),"medium"),el("p",p.account+" · "+p.custodian+" · "+label(p.category)),el("p","First detection "+fmtDate(p.first)+"; earliest child deadline "+fmtDate(p.earliest_deadline)));
  const details=el("details"),sum=el("summary","View all "+p.children.length+" child tickets and original deadlines"),list=el("ul");details.append(sum,list);
  for(const id of p.children)list.append(el("li",id+" — "+fmtDate(p.child_deadlines[id])));root.append(details);
- for(const h of x.investigation.alternatives){const sec=el("div",undefined,"details");sec.append(el("h3",h.cause),el("p","Evidence: "+h.for),el("p","Counter-evidence: "+h.against),el("p","Next check: "+h.next_check));root.append(sec)}
+ for(const h of x.investigation.alternatives){const sec=el("div",undefined,"details");sec.append(el("h3",h.cause),el("p","Evidence: "+h.for),el("p","Counter-evidence: "+h.against),el("p","Next check: "+h.next));root.append(sec)}
  root.append(el("p",x.investigation.recommendation,"note"));
  const tri=$("intel-triage");tri.replaceChildren();
  for(const [i,t] of x.triage.entries()){const sec=el("div",undefined,"details");sec.append(el("h3",(i+1)+". "+t.ticket_id),badge(t.external?"External dependency":"Ready for analyst",t.external?"medium":"low"),el("p","Remaining: "+t.remaining_minutes+" min · median: "+t.median_minutes+" min"),el("p","Historical durations exceeding remaining time: "+(t.historical_breach_fraction*100).toFixed(0)+"% (n="+t.sample_count+")."),el("p",t.action));tri.append(sec)}
